@@ -1,0 +1,26 @@
+{
+  "schema_version": "heterocore.execution_plan.v1",
+  "model": {"name": "memory-demo", "operator_count": 2},
+  "operators": [
+    {
+      "sequence": 0,
+      "id": "q_projection",
+      "type": "linear",
+      "dimensions": {"m": 128, "k": 256, "n": 256},
+      "weight_bits": 4,
+      "target": "analog",
+      "estimate": {"cycles": 2048, "weight_bytes": 32768}
+    },
+    {
+      "sequence": 1,
+      "id": "attention_scores",
+      "type": "matmul",
+      "dimensions": {"m": 128, "k": 256, "n": 128},
+      "weight_bits": 8,
+      "target": "digital",
+      "estimate": {"cycles": 16384, "weight_bytes": 32768}
+    }
+  ],
+  "claim_scope": {"classification": "analytical projection", "measured_hardware": false}
+}
+

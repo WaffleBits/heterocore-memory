@@ -1,0 +1,56 @@
+{
+  "schema_version": "heterocore.memory_report.v1",
+  "source_schema_version": "heterocore.execution_plan.v1",
+  "model": {
+    "name": "memory-demo",
+    "operator_count": 2
+  },
+  "config": {
+    "activation_capacity_bytes": 524288,
+    "output_capacity_bytes": 524288,
+    "kv_capacity_bytes": 2097152,
+    "instruction_capacity_bytes": 16384,
+    "banks": 4,
+    "word_bytes": 8,
+    "access_latency_cycles": 2,
+    "sram_byte_energy_pj": 5.0,
+    "dram_byte_energy_pj": 120.0
+  },
+  "summary": {
+    "sram_transfer_bytes": 294912,
+    "dram_transfer_bytes": 32768,
+    "dram_fraction": 0.1,
+    "memory_cycles": 100352,
+    "estimated_memory_energy_uj": 5.40672
+  },
+  "operators": [
+    {
+      "id": "q_projection",
+      "target": "analog",
+      "input_bytes": 65536,
+      "output_bytes": 65536,
+      "kv_bytes": 0,
+      "resident_weight_bytes": 32768,
+      "dram_transfer_bytes": 0,
+      "sram_transfer_bytes": 131072,
+      "memory_cycles": 8192,
+      "estimated_memory_energy_pj": 655360.0
+    },
+    {
+      "id": "attention_scores",
+      "target": "digital",
+      "input_bytes": 65536,
+      "output_bytes": 32768,
+      "kv_bytes": 65536,
+      "resident_weight_bytes": 0,
+      "dram_transfer_bytes": 32768,
+      "sram_transfer_bytes": 163840,
+      "memory_cycles": 92160,
+      "estimated_memory_energy_pj": 4751360.0
+    }
+  ],
+  "claim_scope": {
+    "classification": "analytical projection",
+    "measured_hardware": false
+  }
+}
