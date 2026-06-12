@@ -20,3 +20,6 @@ jobs:
           heterocore-memory examples/sample.plan.json
           -o results/memory_report.json
           --openram-dir generated/openram
+      - run: >
+          heterocore-memory examples/tiny_char_transformer.plan.json
+          -o results/tiny_char_transformer_memory.json

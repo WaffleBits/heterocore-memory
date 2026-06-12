@@ -48,6 +48,11 @@ The digital attention-score operation accounts for the checked-in DRAM
 transfer. These numbers are analytical outputs under the default capacities,
 banking, latency, and energy assumptions.
 
+The real ONNX transformer plan in
+`results/tiny_char_transformer_memory.json` produces 148,928 modeled SRAM
+bytes, 8,192 modeled DRAM bytes, a 5.21% DRAM fraction, and 1.73 uJ of
+projected memory energy.
+
 ## OpenRAM
 
 The generator emits reproducible Python configurations for Sky130, nominal
