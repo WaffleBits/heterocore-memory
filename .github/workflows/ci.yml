@@ -23,3 +23,8 @@ jobs:
       - run: >
           heterocore-memory examples/tiny_char_transformer.plan.json
           -o results/tiny_char_transformer_memory.json
+      - run: >
+          heterocore-decode-memory
+          --contexts 512,2048
+          --batches 1,4
+          --output results/qwen_decode_memory.json

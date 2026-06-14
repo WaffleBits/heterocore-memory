@@ -14,7 +14,7 @@ dependencies = []
 
 [project.scripts]
 heterocore-memory = "heterocore_memory.cli:main"
+heterocore-decode-memory = "heterocore_memory.decode:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
